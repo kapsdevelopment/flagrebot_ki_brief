@@ -205,6 +205,25 @@ main:focus-visible {
 
 .paper-front, .paper-flap::after { backface-visibility: hidden; filter: brightness(var(--fold-light, 1)); }
 
+.paper-content {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: var(--sheet-height);
+  padding: var(--text-top, var(--crease-inset)) var(--letter-inset) var(--crease-inset);
+}
+
+.paper-content .page-copy:not(:empty) {
+  margin-block-start: clamp(.45rem, 1.1cqw, 1rem);
+}
+
+/* During a fold each surface shows its slice of the same typeset page. */
+.sheet[aria-hidden="true"] > .paper-content {
+  z-index: 0;
+  clip-path: inset(50% 0 0);
+}
+.paper-front:has(.paper-content) { overflow: clip; }
+
 .paper-flap::after {
   --paper-outline: var(--lower-outline);
   --end-wear: linear-gradient(#a087602e, #bd9c6b17 2px, transparent 8px), var(--wear-bottom);

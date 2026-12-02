@@ -4,8 +4,10 @@ const presentation = document.getElementById("presentation");
 const paperSlide = document.getElementById("paper-slide");
 const scene = document.getElementById("scene");
 const letter = document.getElementById("letter");
-const pageTitle = document.getElementById("page-title");
-const pageCopy = document.getElementById("page-copy");
+const paperContent = letter.querySelector(".paper-content");
+const paperFront = letter.querySelector(".paper-front");
+const pageTitle = paperContent.querySelector("h2");
+const pageCopy = paperContent.querySelector(".page-copy");
 const status = document.getElementById("status");
 const avatar = document.getElementById("avatar");
 const avatarView = avatar.parentElement;
@@ -45,13 +47,10 @@ function animate(duration, draw) {
   });
 }
 
-function fitText(element, widen = false) {
+function fitText(element, availableHeight, widen = false) {
   element.style.removeProperty("font-size");
   if (widen) element.classList.remove("use-paper-width");
 
-  const panel = element.parentElement;
-  const { paddingTop, paddingBottom } = getComputedStyle(panel);
-  const availableHeight = Math.floor(panel.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom));
   if (element.scrollHeight <= availableHeight) return;
 
   if (widen) {
@@ -72,8 +71,20 @@ function fitText(element, widen = false) {
 
 function fitSlideText() {
   if (paperSlide.hidden) return;
-  fitText(pageTitle);
-  fitText(pageCopy, true);
+  const height = letter.getBoundingClientRect().height;
+  const inset = parseFloat(getComputedStyle(paperContent).paddingBottom);
+  const available = height - 2 * inset;
+  fitText(pageTitle, pageCopy.childElementCount ? available / 2 : available);
+  const titleHeight = pageTitle.getBoundingClientRect().height;
+  const gap = parseFloat(getComputedStyle(pageCopy).marginTop);
+  fitText(pageCopy, available - titleHeight - gap, true);
+
+  // Keep the title at its usual height when possible. A long page can use
+  // the space above it before the body type has to become any smaller.
+  const preferredTop = height / 4 - titleHeight / 2;
+  const lastTopThatFits = height - inset - titleHeight - gap - pageCopy.getBoundingClientRect().height;
+  paperContent.style.setProperty("--text-top", `${Math.max(inset, Math.min(preferredTop, lastTopThatFits))}px`);
+  if (letter.getAttribute("aria-hidden") === "true") paperFront.replaceChildren(paperContent.cloneNode(true));
 }
 
 function renderPage() {
@@ -179,6 +190,7 @@ async function goToSlide(direction) {
       return;
     }
 
+    paperFront.replaceChildren(paperContent.cloneNode(true));
     letter.setAttribute("aria-hidden", "true");
     await animate(foldDuration, (time) => {
       if (drawPaperFold(scene, robot, time) && page !== nextPage) {
@@ -186,9 +198,10 @@ async function goToSlide(direction) {
         renderPage();
       }
     });
-    letter.removeAttribute("aria-hidden");
     status.textContent = `${page + 1} av ${pages.length} · ${pages[page].title}`;
   } finally {
+    letter.removeAttribute("aria-hidden");
+    paperFront.replaceChildren();
     moving = false;
     idle?.sync();
     scheduleSpin();

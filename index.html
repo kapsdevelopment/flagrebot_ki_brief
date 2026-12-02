@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Prøv en presentasjon der robotavataren bretter ut teksten på et papirark.">
   <title>AI-brief på papir</title>
-  <link rel="stylesheet" href="papir.css?v=19">
+  <link rel="stylesheet" href="papir.css?v=20">
   <script src="head.js" defer></script>
   <script src="idle.js?v=11" defer></script>
   <script src="spin.js?v=2" defer></script>
   <script src="robot.js?v=8" defer></script>
   <script src="bevegelser.js" defer></script>
   <script src="slides.js?v=7" defer></script>
-  <script src="papir.js?v=14" defer></script>
+  <script src="papir.js?v=15" defer></script>
 </head>
 <body>
   <main id="presentation" tabindex="0" aria-label="KI-brief"
@@ -30,12 +30,12 @@
         <canvas class="rear-grip" id="rear-grip" width="1086" height="1448" aria-hidden="true"></canvas>
         <article class="sheet" id="letter">
           <div class="paper-flap">
-            <div class="paper-front">
-              <h2 id="page-title"></h2>
-            </div>
+            <div class="paper-front" aria-hidden="true"></div>
           </div>
-          <div class="paper-bottom">
-            <div class="page-copy" id="page-copy"></div>
+          <div class="paper-bottom"></div>
+          <div class="paper-content">
+            <h2></h2>
+            <div class="page-copy"></div>
           </div>
         </article>
         <div class="robot avatar-view">
