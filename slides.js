@@ -93,7 +93,7 @@ const pages = [
     ],
   },
   {
-    title: "Slik laget vi briefen",
+    title: "Slik ble briefen laget",
     layout: "closing",
     metrics: [
       { value: "Over 1000", label: "linjer kode (1211)" },
