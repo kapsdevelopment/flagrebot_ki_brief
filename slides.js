@@ -53,7 +53,7 @@ const pages = [
     ],
   },
   {
-    title: "Hva med oss?",
+    title: "Tips",
     copy: [
       {
         bullets: [
