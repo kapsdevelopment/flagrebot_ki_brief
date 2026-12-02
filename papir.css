@@ -190,7 +190,7 @@ main:focus-visible {
   --end-wear: var(--wear-top);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   padding: var(--crease-inset) var(--letter-inset);
 }
 
