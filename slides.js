@@ -3,11 +3,9 @@
 const pages = [
   {
     title: "Kunstig intelligens",
-    titleFont: "kalam",
   },
   {
     title: "På bare noen få år",
-    titleFont: "briem-hand",
     copy: [
       {
         bullets: [
