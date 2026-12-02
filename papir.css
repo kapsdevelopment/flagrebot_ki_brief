@@ -214,7 +214,7 @@ main:focus-visible {
 }
 
 .paper-content .page-copy:not(:empty) {
-  margin-block-start: clamp(.65rem, 1.8cqw, 1.5rem);
+  margin-block-start: clamp(.9rem, 2.65cqw, 2rem);
 }
 
 /* During a fold each surface shows its slice of the same typeset page. */
