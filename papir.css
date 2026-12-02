@@ -248,7 +248,7 @@ h2 {
   line-height: 1.04;
   letter-spacing: -.035em;
 }
-#presentation h2, .page-copy[data-font="kalam"] {
+.paper-content h2, .page-copy {
   font-family: "Kalam", ui-serif, Georgia, serif;
   font-weight: 400;
   letter-spacing: normal;
@@ -275,22 +275,60 @@ h2 {
 .page-copy:has(> .slide-boxes) { max-width: none; }
 
 .slide-boxes {
+  --box-depth: .65em;
   display: flex;
-  gap: .55em;
+  gap: .6em;
+  padding-top: var(--box-depth);
 }
 
 .slide-box {
+  --box-edge: #936f48;
+  --box-grain: url("paper-grain.png") 0 0 / 5em 5em;
+  --packing-tape: linear-gradient(to right, #b08b55, #e6c996 12%, #ead1a6 88%, #b08b55);
+  position: relative;
   display: grid;
   place-items: center;
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
-  padding: .65em .55em;
-  border: 1px solid #cbb9ae;
-  border-radius: .18em;
-  background: #eee0d8;
+  margin-right: var(--box-depth);
+  padding: .8em .35em .5em;
+  border: 1px solid var(--box-edge);
+  background:
+    var(--packing-tape) center top / 12% .38em no-repeat,
+    var(--box-grain),
+    linear-gradient(120deg, #e0bf95, #d6ae80);
+  box-shadow: 0 .15em .18em -.1em #67452566;
+  color: #3d2d25;
   text-align: center;
-  font-weight: 650;
+  hyphens: auto;
   line-height: 1.2;
+}
+
+.slide-box::before, .slide-box::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--box-edge);
+  pointer-events: none;
+}
+
+.slide-box::before {
+  inset: auto -1px 100%;
+  height: var(--box-depth);
+  transform: skewX(-45deg);
+  transform-origin: bottom left;
+  background:
+    var(--packing-tape) center / 12% 100% no-repeat,
+    linear-gradient(to bottom, transparent 46%, #b38a58 50%, transparent 57%),
+    var(--box-grain), #e9cda4;
+}
+
+.slide-box::after {
+  inset: -1px auto -1px 100%;
+  width: var(--box-depth);
+  transform: skewY(-45deg);
+  transform-origin: top left;
+  background: var(--box-grain), linear-gradient(to right, #bf986d, #b28a60);
 }
 
 .slide-box-separator {
@@ -428,4 +466,6 @@ h2 {
 
 @media (max-width: 460px) {
   .sheet { --letter-inset: .62rem; }
+  .slide-boxes { --box-depth: .45em; gap: .35em; }
+  .slide-box { padding-inline: .2em; }
 }

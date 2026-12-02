@@ -6,7 +6,6 @@ const pages = [
   },
   {
     title: "På bare noen få år",
-    copyFont: "kalam",
     copy: [
       {
         bullets: [
@@ -59,7 +58,7 @@ const pages = [
       {
         bullets: [
           "Vær veldig bevisst på hva slags informasjon du deler til tjenester på nett",
-          "Etter hvert skal vi skaffe oss verktøy på innsiden",
+          "Tenk nøye gjennom hvordan samarbeid med en KI modell også kan påvirke deg",
           "Kvalitetssjekk alltid resultatet",
         ],
       },
