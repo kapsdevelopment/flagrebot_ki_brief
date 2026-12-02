@@ -111,6 +111,7 @@ function renderPage() {
 
   if (avatarView.parentElement !== scene) scene.append(avatarView);
   pageTitle.textContent = current.title;
+  pageTitle.dataset.font = current.titleFont || "";
   pageCopy.replaceChildren();
   const blocks = Array.isArray(current.copy) ? current.copy : [current.copy];
   for (const block of blocks) {
@@ -210,6 +211,7 @@ async function goToSlide(direction) {
 
 renderPage();
 new ResizeObserver(fitSlideText).observe(letter);
+document.fonts.addEventListener("loadingdone", fitSlideText);
 presentation.addEventListener("click", (event) => {
   if (event.target.closest("a") || window.getSelection()?.toString()) return;
   const { left, width } = presentation.getBoundingClientRect();

@@ -1,3 +1,17 @@
+@font-face {
+  font-family: "Kalam";
+  src: url("fonts/kalam-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Briem Hand";
+  src: url("fonts/briem-hand-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   font-family: ui-sans-serif, system-ui, sans-serif;
@@ -241,6 +255,18 @@ h2 {
   line-height: 1.04;
   letter-spacing: -.035em;
 }
+.paper-content h2[data-font="kalam"] {
+  font-family: "Kalam", ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.paper-content h2[data-font="briem-hand"] {
+  font-family: "Briem Hand", ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
 .page-copy {
   max-width: 55ch;
   overflow-wrap: anywhere;
