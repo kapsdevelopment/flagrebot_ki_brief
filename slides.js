@@ -86,7 +86,7 @@ const pages = [
     copy: [
       {
         bullets: [
-          "Under utvikling bredt i organisasjonen denne høsten",
+          "Alle organisasjoner bør implementere generelle retningslinjer eller utvikle egne",
           "Vil gi gode føringer for trygg bruk, men hver og en må selv ta ansvar og gjøre vurderingen",
         ],
       },
