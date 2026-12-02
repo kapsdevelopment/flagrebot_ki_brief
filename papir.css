@@ -217,7 +217,7 @@ h2 {
   flex: none;
   overflow-wrap: anywhere;
   font-family: ui-serif, Georgia, serif;
-  font-size: clamp(1.12rem, min(5.5cqw, calc(var(--robot-height) * .18)), 3.74rem);
+  font-size: calc(.8 * clamp(1.12rem, min(5.5cqw, var(--robot-height) * .18), 3.74rem));
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -.035em;
@@ -277,7 +277,7 @@ h2 {
 .closing-slide h2 {
   margin-block-end: clamp(1rem, 3dvh, 1.8rem);
   color: var(--closing-accent);
-  font-size: clamp(1.65rem, 4.6vw, 3.9rem);
+  font-size: calc(.8 * clamp(1.65rem, 4.6vw, 3.9rem));
   text-align: center;
 }
 
