@@ -248,7 +248,7 @@ h2 {
   line-height: 1.04;
   letter-spacing: -.035em;
 }
-#presentation h2 {
+#presentation h2, .page-copy[data-font="kalam"] {
   font-family: "Kalam", ui-serif, Georgia, serif;
   font-weight: 400;
   letter-spacing: normal;

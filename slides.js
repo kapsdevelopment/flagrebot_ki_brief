@@ -6,6 +6,7 @@ const pages = [
   },
   {
     title: "På bare noen få år",
+    copyFont: "kalam",
     copy: [
       {
         bullets: [

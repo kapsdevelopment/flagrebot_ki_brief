@@ -111,6 +111,7 @@ function renderPage() {
 
   if (avatarView.parentElement !== scene) scene.append(avatarView);
   pageTitle.textContent = current.title;
+  pageCopy.dataset.font = current.copyFont || "";
   pageCopy.replaceChildren();
   const blocks = Array.isArray(current.copy) ? current.copy : [current.copy];
   for (const block of blocks) {
